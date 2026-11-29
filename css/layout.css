@@ -1829,13 +1829,9 @@ footer .copy {
 	text-decoration: underline;
 }
 
-/* Wide design showcase: show the whole thumbnail, never crop it */
-.preview-item.showcase-item {
-	grid-column: span 2;
-	background: #ffffff;
-	border: 1px solid #ddd;
-}
-
-.preview-item.showcase-item img {
-	object-fit: contain;
+/* On phones, let a wide image take its own full row instead of half of one */
+@media (max-width: 720px) {
+	.preview-item.wide-on-mobile {
+		grid-column: 1 / -1;
+	}
 }
