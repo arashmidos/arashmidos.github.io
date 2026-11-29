@@ -451,15 +451,6 @@ header .menu-btn span:after {
 	margin-right: 2px;
 }
 
-.st-box .st-intl {
-	margin: 6px 0 0 0;
-	font-size: 16px;
-	font-weight: 300;
-	color: #2D3436;
-	opacity: 0.75;
-	font-family: 'Roboto', helvetica;
-}
-
 .st-box .st-email a,
 .st-box .st-phone a {
 	color: inherit;
