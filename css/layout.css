@@ -1828,3 +1828,10 @@ footer .copy {
 .section.experience .ex-ul a:hover {
 	text-decoration: underline;
 }
+
+/* On phones, let a wide image take its own full row instead of half of one */
+@media (max-width: 720px) {
+	.preview-item.wide-on-mobile {
+		grid-column: 1 / -1;
+	}
+}
