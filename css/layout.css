@@ -1839,10 +1839,3 @@ footer .copy {
 .preview-item.showcase-item img {
 	object-fit: contain;
 }
-
-.media-caption {
-	margin: 8px 0 0 0;
-	font-size: 14px;
-	font-style: italic;
-	color: #595959;
-}
