@@ -1828,14 +1828,3 @@ footer .copy {
 .section.experience .ex-ul a:hover {
 	text-decoration: underline;
 }
-
-/* Wide design showcase: show the whole thumbnail, never crop it */
-.preview-item.showcase-item {
-	grid-column: span 2;
-	background: #ffffff;
-	border: 1px solid #ddd;
-}
-
-.preview-item.showcase-item img {
-	object-fit: contain;
-}
