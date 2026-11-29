@@ -1,4 +1,7 @@
 const mediaItems = {
+    "Ecashpay": [
+        { type: 'image', src: 'images/projects/ecashpay/ecashpay_showcase.webp' },
+    ],
     "ParsRoyal": [
         { type: 'image', src: 'images/projects/parsroyal/pr_1.jpg' },
         { type: 'image', src: 'images/projects/parsroyal/pr_2.jpeg' },
