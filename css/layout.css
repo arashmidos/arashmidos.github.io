@@ -1849,11 +1849,10 @@ footer .copy {
 }
 .yt-play {
 	position: absolute;
-	top: 50%;
-	left: 50%;
+	right: 16px;
+	bottom: 16px;
 	width: 68px;
 	height: 48px;
-	transform: translate(-50%, -50%);
 	border-radius: 12px;
 	background: rgba(0, 0, 0, 0.7);
 	transition: background 0.2s;
