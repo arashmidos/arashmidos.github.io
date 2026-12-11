@@ -1720,8 +1720,6 @@ footer .copy {
 .section.experience .content-box > p,
 .section.experience .ex-ul,
 .section.education .ex-ul,
-.section.project .content-box > p,
-.section.project .pj-ul,
 .section.contact .content-box > p {
 	max-width: 80ch;
 }
