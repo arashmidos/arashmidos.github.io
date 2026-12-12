@@ -1455,10 +1455,15 @@ a:active {
 	text-align: center;
 }
 
-.reviews-carousel .content-box a {
-	width: fit-content;
+.reviews-carousel .source-link {
 	align-self: center;
-	overflow: unset;
+	margin: 0 0 12px 0;
+	font-size: 15px;
+	color: #304fff;
+}
+
+.reviews-carousel .source-link:hover {
+	text-decoration: underline;
 }
 
 .featured-carousel.owl-carousel .owl-stage-outer,
@@ -1473,15 +1478,59 @@ a:active {
 	padding: 0 2px 20px 2px;
 }
 
-.reviews-carousel .reviews-item {
-	display: flex;
-	flex-direction: column;
-	flex-grow: 1;
+/* Quote: 7 lines when closed, so every closed card has the same height */
+.reviews-carousel .quote {
+	position: relative;
+	text-align: left;
 }
 
-.reviews-carousel .reviews-item p {
-	flex-grow: 0;
-	text-align: left;
+.reviews-carousel .quote p {
+	margin: 0 0 10px 0;
+	font-size: 17px;
+	line-height: 26px;
+}
+
+.reviews-carousel .quote p:last-child {
+	margin-bottom: 0;
+}
+
+.reviews-carousel .quote.clamped {
+	height: 182px;
+	overflow: hidden;
+}
+
+.reviews-carousel .quote.clamped.open {
+	height: auto;
+}
+
+.reviews-carousel .quote.long:not(.open)::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 52px;
+	background: linear-gradient(rgba(254, 254, 254, 0), #fefefe);
+	pointer-events: none;
+}
+
+.reviews-carousel .quote-toggle {
+	align-self: center;
+	margin: 8px 0 0 0;
+	padding: 4px 10px;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 24px;
+	color: #304fff;
+	cursor: pointer;
+	visibility: hidden;
+}
+
+.reviews-carousel .quote-toggle.visible {
+	visibility: visible;
 }
 
 .reviews-carousel .content-box .image {
@@ -1507,7 +1556,7 @@ a:active {
 }
 
 .reviews-carousel .content-box .name {
-	margin: -55px 0 10px 0;
+	margin: -55px 0 4px 0;
 	display: block;
 	font-weight: 400;
 	font-size: 20px;
@@ -1553,12 +1602,23 @@ a:active {
 @media (max-width: 720px) {
 	.reviews-carousel .content-box .name {
 		font-size: 18px;
-		margin: -45px 0 10px 0;
+		margin: -45px 0 4px 0;
 	}
 
 	.reviews-carousel .content-box .image {
 		top: -65px;
 	}
+}
+
+/* Keep the cards inside the content width, and let one card grow alone */
+.reviews-carousel .owl-carousel .owl-stage-outer {
+	margin: 0 -6px;
+	padding: 55px 6px 0 6px;
+	overflow: hidden !important;
+}
+
+.reviews-carousel .owl-carousel .owl-stage {
+	align-items: flex-start;
 }
 
 /* 10. Featured */

@@ -98,24 +98,55 @@ $(function () {
 		}
 	});
 
-	/* Recommendations carousel */
-	$(".reviews-carousel .owl-carousel").owlCarousel({
+	/* Recommendations carousel: long quotes are clamped, with a toggle per card */
+	var $reviews = $(".reviews-carousel .owl-carousel");
+
+	function setQuote($quote, open) {
+		$quote.toggleClass('open', open);
+		$quote.next('.quote-toggle').attr('aria-expanded', open).text(open ? 'Show less' : 'Show more');
+	}
+
+	function measureQuotes() {
+		$reviews.find('.quote').each(function () {
+			var $quote = $(this);
+			var isLong;
+			setQuote($quote, false);
+			$quote.removeClass('long').addClass('clamped');
+			isLong = this.scrollHeight > this.clientHeight + 4;
+			$quote.toggleClass('long', isLong);
+			$quote.next('.quote-toggle').toggleClass('visible', isLong);
+		});
+	}
+
+	$reviews.find('.quote').after('<button type="button" class="quote-toggle" aria-expanded="false">Show more</button>');
+	$reviews.on('click', '.quote-toggle', function () {
+		var $quote = $(this).prev('.quote');
+		setQuote($quote, !$quote.hasClass('open'));
+	});
+	/* Close open cards on slide, so the row does not stay tall */
+	$reviews.on('translate.owl.carousel', function () {
+		$reviews.find('.quote.open').each(function () {
+			setQuote($(this), false);
+		});
+	});
+	$reviews.on('initialized.owl.carousel resized.owl.carousel', measureQuotes);
+	$(window).on('load', measureQuotes);
+
+	$reviews.owlCarousel({
 		responsive: {
 			0: { items: 1 },
-			720: { items: 2 },
-			1080: { items: 3 },
+			1080: { items: 2, slideBy: 2 },
 		},
 		margin: 16,
 		nav: false,
 		dots: true,
 		loop: false,
 		autoHeight: false,
-		smartSpeed: 1000,
+		smartSpeed: 600,
 		mouseDrag: true,
 		touchDrag: true,
 		autoplay: false
 	});
-
 
 	/* Featured carousel */
 	$(".featured-carousel .owl-carousel").owlCarousel({
