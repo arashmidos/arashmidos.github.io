@@ -1476,7 +1476,12 @@ a:active {
 .reviews-carousel .reviews-item {
 	display: flex;
 	flex-direction: column;
-	height: 100%;
+	flex-grow: 1;
+}
+
+.reviews-carousel .reviews-item p {
+	flex-grow: 0;
+	text-align: left;
 }
 
 .reviews-carousel .content-box .image {
@@ -1693,7 +1698,6 @@ a:active {
 	flex-direction: column;
 }
 
-.reviews-carousel .content-box p,
 .featured-carousel .content-box p {
 	flex-grow: 1;
 }

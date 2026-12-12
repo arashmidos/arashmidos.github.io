@@ -100,11 +100,15 @@ $(function () {
 
 	/* Recommendations carousel */
 	$(".reviews-carousel .owl-carousel").owlCarousel({
-		items: 1,
+		responsive: {
+			0: { items: 1 },
+			720: { items: 2 },
+			1080: { items: 3 },
+		},
 		margin: 16,
 		nav: false,
 		dots: true,
-		loop: true,
+		loop: false,
 		autoHeight: false,
 		smartSpeed: 1000,
 		mouseDrag: true,
