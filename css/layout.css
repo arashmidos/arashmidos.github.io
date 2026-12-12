@@ -221,6 +221,13 @@ header .menu-btn span:after {
 	z-index: 3;
 }
 
+@media (max-width: 720px) {
+	.section h2.title {
+		font-size: 28px;
+		line-height: 34px;
+	}
+}
+
 .section .title .circle {
 	margin: 0 0 0 -31px;
 	position: absolute;
